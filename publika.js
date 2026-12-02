@@ -1,5 +1,5 @@
 (function () {
-  if (window.__pub && window.__pub.v === 4) {
+  if (window.__pub && window.__pub.v === 5) {
     s0.init({ src: window.__pub.cv, dynamic: true })
     if (!document.body.contains(window.__pub.qr)) document.body.appendChild(window.__pub.qr)
     return
@@ -27,7 +27,7 @@
   const QRCSS = "position:fixed !important;top:20px !important;right:20px !important;z-index:99999 !important;pointer-events:none;image-rendering:pixelated;display:block !important;visibility:visible !important;opacity:1 !important"
   qr.style.cssText = QRCSS
   document.body.appendChild(qr)
-  const P = window.__pub = { v: 4, words: [], cv, qr, es: null, raf: 0 }
+  const P = window.__pub = { v: 5, words: [], cv, qr, es: null, raf: 0 }
 
   function drawQR() {
     if (!window.qrcode) return
@@ -69,6 +69,7 @@
                      dx: Math.cos(a), dy: Math.sin(a), age: 0 })
       while (P.words.length > MAX) P.words.shift()
     }
+    im.onerror = () => console.log("publika: fotke ni bilo mogoce naloziti", url)
     im.src = url
   }
 
@@ -110,8 +111,12 @@
     try {
       const d = JSON.parse(e.data)
       if (d.event !== "message") return
-      if (d.attachment && /^image\//.test(d.attachment.type || "")) T.img(d.attachment.url)
-      else if (d.message) T.say(d.message)
+      if (d.attachment) {
+        const at = d.attachment
+        if (/^image\//.test(at.type || "") || /\.(jpe?g|png|gif|webp|heic)$/i.test(at.name || "")) T.img(at.url)
+        return
+      }
+      if (d.message) T.say(d.message)
     } catch (_) {}
   }
 })()
