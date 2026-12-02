@@ -83,4 +83,44 @@
     const fs = Math.round(T.size * H)
     c.clearRect(0, 0, W, H)
     ic.clearRect(0, 0, W, H)
-    c.font = `bold
+    c.font = `bold ${fs}px Helvetica, Arial, sans-serif`
+    c.textAlign = "center"; c.textBaseline = "middle"; c.fillStyle = "#fff"
+    P.words = P.words.filter(w => {
+      w.age += dt
+      w.u += w.dx * T.speed * H / W * dt
+      w.v += w.dy * T.speed * dt
+      const x = w.u * W, y = w.v * H
+      let hw, hh
+      if (w.img) {
+        const k = T.imgSize * H / Math.max(w.img.width, w.img.height)
+        hw = w.img.width * k / 2; hh = w.img.height * k / 2
+      } else {
+        hw = c.measureText(w.txt).width / 2; hh = fs
+      }
+      if (x + hw < 0 || x - hw > W || y + hh < 0 || y - hh > H) return false
+      const al = Math.min(1, w.age / FADE)
+      if (w.img) { ic.globalAlpha = al; ic.drawImage(w.img, x - hw, y - hh, hw * 2, hh * 2) }
+      else { c.globalAlpha = al; c.fillText(w.txt, x, y) }
+      return true
+    })
+    c.globalAlpha = 1; ic.globalAlpha = 1
+    if (qr.style.cssText !== QRCSS) qr.style.cssText = QRCSS
+    if (qr.parentNode !== document.body) document.body.appendChild(qr)
+    if (!P.dead) P.raf = requestAnimationFrame(loop)
+  }
+  P.raf = requestAnimationFrame(loop)
+
+  P.es = new EventSource("https://ntfy.sh/" + TOPIC + "/sse")
+  P.es.onmessage = (e) => {
+    try {
+      const d = JSON.parse(e.data)
+      if (d.event !== "message") return
+      if (d.attachment) {
+        const at = d.attachment
+        if (/^image\//.test(at.type || "") || /\.(jpe?g|png|gif|webp|heic)$/i.test(at.name || "")) T.img(at.url)
+        return
+      }
+      if (d.message) T.say(d.message)
+    } catch (_) {}
+  }
+})()
