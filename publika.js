@@ -1,5 +1,5 @@
 (function () {
-  if (window.__pub && window.__pub.v === 3) {
+  if (window.__pub && window.__pub.v === 4) {
     s0.init({ src: window.__pub.cv, dynamic: true })
     if (!document.body.contains(window.__pub.qr)) document.body.appendChild(window.__pub.qr)
     return
@@ -18,14 +18,16 @@
   const me = document.currentScript && document.currentScript.src
   if (me) qrUrl = new URL("poslji.html", me).href
 
-  window.T = Object.assign({ size: 0.07, speed: 0.04 }, window.T || {})
+  window.T = Object.assign({ size: 0.07, speed: 0.04, imgSize: 0.3 }, window.T || {})
   const CENTER = 0.6, FADE = 1, MAX = 60, MAXCHARS = 80
 
   const cv = document.createElement("canvas")
   const qr = document.createElement("canvas")
-  qr.style.cssText = "position:fixed;top:20px;right:20px;z-index:9999;pointer-events:none;image-rendering:pixelated"
+  qr.id = "hydra-qr"
+  const QRCSS = "position:fixed !important;top:20px !important;right:20px !important;z-index:99999 !important;pointer-events:none;image-rendering:pixelated;display:block !important;visibility:visible !important;opacity:1 !important"
+  qr.style.cssText = QRCSS
   document.body.appendChild(qr)
-  const P = window.__pub = { v: 3, words: [], cv, qr, es: null, raf: 0 }
+  const P = window.__pub = { v: 4, words: [], cv, qr, es: null, raf: 0 }
 
   function drawQR() {
     if (!window.qrcode) return
@@ -58,6 +60,18 @@
     while (P.words.length > MAX) P.words.shift()
   }
 
+  T.img = (url) => {
+    const im = new Image()
+    im.crossOrigin = "anonymous"
+    im.onload = () => {
+      const a = Math.random() * Math.PI * 2
+      P.words.push({ img: im, u: 0.5 + (Math.random() - 0.5) * CENTER, v: 0.5 + (Math.random() - 0.5) * CENTER,
+                     dx: Math.cos(a), dy: Math.sin(a), age: 0 })
+      while (P.words.length > MAX) P.words.shift()
+    }
+    im.src = url
+  }
+
   let last = performance.now()
   function loop(now) {
     const dt = Math.min(0.1, (now - last) / 1000); last = now
@@ -70,19 +84,34 @@
       w.age += dt
       w.u += w.dx * T.speed * H / W * dt
       w.v += w.dy * T.speed * dt
-      const x = w.u * W, y = w.v * H, hw = c.measureText(w.txt).width / 2
-      if (x + hw < 0 || x - hw > W || y + fs < 0 || y - fs > H) return false
+      const x = w.u * W, y = w.v * H
+      let hw, hh
+      if (w.img) {
+        const k = T.imgSize * H / Math.max(w.img.width, w.img.height)
+        hw = w.img.width * k / 2; hh = w.img.height * k / 2
+      } else {
+        hw = c.measureText(w.txt).width / 2; hh = fs
+      }
+      if (x + hw < 0 || x - hw > W || y + hh < 0 || y - hh > H) return false
       c.globalAlpha = Math.min(1, w.age / FADE)
-      c.fillText(w.txt, x, y)
+      if (w.img) c.drawImage(w.img, x - hw, y - hh, hw * 2, hh * 2)
+      else c.fillText(w.txt, x, y)
       return true
     })
     c.globalAlpha = 1
+    if (qr.style.cssText !== QRCSS) qr.style.cssText = QRCSS
+    if (qr.parentNode !== document.body) document.body.appendChild(qr)
     if (!P.dead) P.raf = requestAnimationFrame(loop)
   }
   P.raf = requestAnimationFrame(loop)
 
   P.es = new EventSource("https://ntfy.sh/" + TOPIC + "/sse")
   P.es.onmessage = (e) => {
-    try { const d = JSON.parse(e.data); if (d.event === "message" && d.message) T.say(d.message) } catch (_) {}
+    try {
+      const d = JSON.parse(e.data)
+      if (d.event !== "message") return
+      if (d.attachment && /^image\//.test(d.attachment.type || "")) T.img(d.attachment.url)
+      else if (d.message) T.say(d.message)
+    } catch (_) {}
   }
 })()
