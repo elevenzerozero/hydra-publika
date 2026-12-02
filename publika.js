@@ -1,8 +1,15 @@
 (function () {
-  if (window.__pub) {
+  if (window.__pub && window.__pub.v === 3) {
     s0.init({ src: window.__pub.cv, dynamic: true })
     if (!document.body.contains(window.__pub.qr)) document.body.appendChild(window.__pub.qr)
     return
+  }
+  if (window.__pub) {
+    cancelAnimationFrame(window.__pub.raf)
+    if (window.__pub.es) window.__pub.es.close()
+    if (window.__pub.qr) window.__pub.qr.remove()
+    if (window.__pub.ov) window.__pub.ov.remove()
+    window.__pub.dead = true
   }
 
   const TOPIC = "hydra-publika-e6e5bd54"
@@ -18,7 +25,7 @@
   const qr = document.createElement("canvas")
   qr.style.cssText = "position:fixed;top:20px;right:20px;z-index:9999;pointer-events:none;image-rendering:pixelated"
   document.body.appendChild(qr)
-  const P = window.__pub = { words: [], cv, qr, es: null }
+  const P = window.__pub = { v: 3, words: [], cv, qr, es: null, raf: 0 }
 
   function drawQR() {
     if (!window.qrcode) return
@@ -70,9 +77,9 @@
       return true
     })
     c.globalAlpha = 1
-    requestAnimationFrame(loop)
+    if (!P.dead) P.raf = requestAnimationFrame(loop)
   }
-  requestAnimationFrame(loop)
+  P.raf = requestAnimationFrame(loop)
 
   P.es = new EventSource("https://ntfy.sh/" + TOPIC + "/sse")
   P.es.onmessage = (e) => {
