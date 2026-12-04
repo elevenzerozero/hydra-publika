@@ -42,4 +42,222 @@
   }
   #pv { display: none; max-width: 70%; max-height: 160px; margin-top: 12px; border: 4px solid #fff; }
   .poslji {
-    display: inline-block; margin: 30px 0 0; padding: 4px 12px; border: 0; background:
+    display: inline-block; margin: 30px 0 0; padding: 4px 12px; border: 0; background: #33ff66; box-shadow: 6px 6px 0 #0000ee; cursor: pointer;
+    font-family: "Times New Roman", Times, serif; font-size: 36px; line-height: 1.15; white-space: nowrap;
+    color: #0000ee; text-decoration: underline; text-underline-offset: 4px;
+  }
+  .poslji:active { color: #551a8b; }
+  .poslji:disabled { opacity: .45; }
+
+  .lab label { background: #33ff66 !important; color: #0000ee !important; }
+  input[type=text] { border-color: #33ff66 !important; box-shadow: 6px 6px 0 #0000ee; }
+  .foto { background: #33ff66 !important; border-color: #33ff66 !important; color: #0000ee !important; box-shadow: 6px 6px 0 #0000ee; }
+  .ov { position: fixed; inset: 0; z-index: 10; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,.15); }
+  .ov.on { display: flex; }
+  .win {
+    width: 86%; max-width: 360px; background: #c0c0c0; padding: 3px;
+    border: 2px solid; border-color: #fff #000 #000 #fff; box-shadow: inset -2px -2px #808080, inset 2px 2px #dfdfdf;
+    font-family: Tahoma, "MS Sans Serif", Arial, sans-serif; color: #000;
+  }
+  .tb {
+    display: flex; justify-content: space-between; align-items: center;
+    background: linear-gradient(90deg, #000080, #1084d0); color: #fff; font-weight: bold; font-size: 18px; padding: 3px 4px 3px 8px;
+  }
+  .x, .w95 {
+    font-family: inherit; color: #000; background: #c0c0c0; cursor: pointer; border-radius: 0;
+    border: 2px solid; border-color: #fff #000 #000 #fff; box-shadow: inset -1px -1px #808080, inset 1px 1px #dfdfdf;
+  }
+  .x { width: 26px; height: 24px; font-size: 16px; font-weight: bold; line-height: 1; padding: 0; }
+  .x:active, .w95:active { border-color: #000 #fff #fff #000; box-shadow: inset 1px 1px #808080; }
+  .bd { display: flex; align-items: center; gap: 16px; padding: 20px 16px 10px; font-size: 19px; }
+  .bd p { margin: 0; }
+  .ic {
+    flex: none; width: 40px; height: 40px; border-radius: 50%; background: #0000ee; color: #fff;
+    font-family: "Times New Roman", serif; font-weight: bold; font-style: italic; font-size: 30px;
+    display: flex; align-items: center; justify-content: center; border: 2px solid #000;
+  }
+  .ic.err { background: #e00000; font-style: normal; font-family: Arial, sans-serif; font-size: 26px; }
+  .ft { text-align: center; padding: 10px 0 12px; }
+  .w95 { font-size: 18px; min-width: 96px; padding: 5px 12px; }
+
+  .wrap { text-align: center; }
+  h1 .c { margin-left: 0 !important; }
+  h1 .amp { margin-top: 10px !important; }
+  h1 .b { margin: 8px 0 !important; }
+  .sub { margin: -6px 0 24px; }
+  .sub span { font-family: "Times New Roman", Times, serif; font-size: 26px; background: #fff; color: #0000ee; padding: 0 8px; }
+  .lab { justify-content: center !important; gap: 12px; }
+  input[type=text] { font-size: 28px !important; padding: 14px !important; text-align: center; }
+  .ali { margin: 18px auto 12px !important; display: table !important; }
+  .foto { font-size: 38px !important; padding: 6px 24px !important; }
+  #pv { margin: 14px auto 0; }
+  .poslji {
+    display: block !important; margin: 34px auto 0 !important; width: 100%;
+    background: #c0c0c0 !important; box-shadow: inset -3px -3px #808080, inset 3px 3px #dfdfdf !important;
+    border: 3px solid !important; border-color: #fff #000 #000 #fff !important;
+    padding: 12px 10px !important; font-size: 38px !important;
+  }
+  .poslji:active { border-color: #000 #fff #fff #000 !important; box-shadow: inset 2px 2px #808080 !important; }
+
+  #hy { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; display: none; }
+  #pinfo { display: none; margin: 14px auto 0; font-family: "Times New Roman", Times, serif; font-size: 28px; background: #fff; color: #0000ee; padding: 0 10px; width: max-content; }
+
+  body { align-items: stretch !important; }
+  .wrap { margin: auto; padding: 24px 0 !important; width: min(300px, calc(100% - 64px)) !important; max-width: none !important; }
+  h1 { margin-bottom: 12px !important; }
+  h1 .a, h1 .c { font-size: 60px !important; padding: 0 8px !important; box-shadow: 5px 5px 0 #0000ee !important; }
+  h1 .b { font-size: 28px !important; margin: 5px 0 !important; }
+  h1 .amp { margin-top: 6px !important; }
+  .sub { margin: 0 0 16px !important; }
+  .sub span { font-size: 21px !important; }
+  .lab label, .lab span { font-size: 22px !important; }
+  input[type=text] { font-size: 20px !important; padding: 8px !important; border-width: 3px !important; box-shadow: 5px 5px 0 #0000ee !important; }
+  .ali { font-size: 32px !important; margin: 10px auto 8px !important; }
+  .foto { font-size: 26px !important; padding: 2px 16px !important; box-shadow: 5px 5px 0 #0000ee !important; }
+  #pinfo { font-size: 22px !important; margin-top: 10px !important; }
+  #pv { max-height: 110px !important; margin-top: 8px !important; }
+  .poslji { display: inline-block !important; width: auto !important; font-size: 22px !important; padding: 10px 30px !important; margin: 40px auto 0 !important; border-width: 2px !important; }
+  @media (min-width: 600px) and (min-height: 700px) {
+    .wrap { width: 340px !important; }
+    h1 .a, h1 .c { font-size: 58px !important; }
+  }
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<canvas id="hy"></canvas>
+<div class="wrap">
+  <h1><span class="a">show us</span><br><span class="b">your</span><br><span class="c">words</span><br><span class="c amp">&amp; pics</span></h1>
+  <p class="sub"><span>they go live on the big screen</span></p>
+  <form id="f">
+    <div class="lab"><label for="t" class="inv">text</label><span id="cnt" class="hl">0/30</span></div>
+    <input type="text" id="t" maxlength="30" autocomplete="off" placeholder="...">
+    <div class="ali">or</div>
+    <label class="foto" for="p" id="pl">+ add photo</label>
+    <input type="file" id="p" accept="image/*">
+    <div id="pinfo">photo added</div>
+    <img id="pv" alt="">
+    <br>
+    <button class="poslji" id="b">CLICK to send!</button>
+  </form>
+</div>
+<div id="dlg" class="ov">
+  <div class="win">
+    <div class="tb"><span id="dt">Message</span><button class="x" id="dx" aria-label="close">x</button></div>
+    <div class="bd"><div class="ic" id="di">i</div><p id="dm">Sent. Look at the screen.</p></div>
+    <div class="ft"><button class="w95" id="dok">OK</button></div>
+  </div>
+</div>
+<script>
+(function () {
+  var bg = document.getElementById("bg"), G = 20;
+  var W = innerWidth, H = innerHeight;
+  for (var i = 0; i < 46; i++) {
+    var d = document.createElement("div");
+    if (i > 38) d.className = "h";
+    var w = (2 + Math.floor(Math.random() * 9)) * G, h = (2 + Math.floor(Math.random() * 9)) * G;
+    d.style.left = Math.floor(Math.random() * (W / G)) * G - G + "px";
+    d.style.top = Math.floor(Math.random() * (H / G)) * G - G + "px";
+    d.style.width = w + "px"; d.style.height = h + "px";
+    bg.appendChild(d);
+  }
+})();
+
+var TOPIC = "hydra-publika-e6e5bd54";
+var URL_NTFY = "https://ntfy.sh/" + TOPIC;
+var f = document.getElementById("f"), t = document.getElementById("t"),
+    p = document.getElementById("p"), b = document.getElementById("b"),
+    pv = document.getElementById("pv"),
+    pl = document.getElementById("pl"), pinfo = document.getElementById("pinfo"), cnt = document.getElementById("cnt");
+
+var dlg = document.getElementById("dlg"), dt = document.getElementById("dt"),
+    dm = document.getElementById("dm"), di = document.getElementById("di");
+function box(title, text, err) {
+  dt.textContent = title; dm.textContent = text;
+  di.textContent = err ? "x" : "i"; di.className = err ? "ic err" : "ic";
+  dlg.className = "ov on";
+  document.getElementById("dok").focus();
+}
+function zapri() { dlg.className = "ov"; }
+document.getElementById("dok").addEventListener("click", zapri);
+document.getElementById("dx").addEventListener("click", zapri);
+
+t.addEventListener("input", function () { cnt.textContent = t.value.length + "/30"; });
+
+p.addEventListener("change", function () {
+  var file = p.files[0];
+  if (!file) { pv.style.display = "none"; pinfo.style.display = "none"; pl.textContent = "+ add photo"; return; }
+  pv.src = URL.createObjectURL(file); pv.style.display = "block"; pinfo.style.display = "block";
+  pl.textContent = "change photo";
+});
+
+function shrink(file, max) {
+  return new Promise(function (res, rej) {
+    var im = new Image();
+    im.onload = function () {
+      var k = Math.min(1, max / Math.max(im.width, im.height));
+      var c = document.createElement("canvas");
+      c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+      c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+      c.toBlob(function (bl) { bl ? res(bl) : rej(); }, "image/jpeg", 0.8);
+    };
+    im.onerror = rej;
+    im.src = URL.createObjectURL(file);
+  });
+}
+
+f.addEventListener("submit", async function (e) {
+  e.preventDefault();
+  var txt = t.value.trim();
+  var file = p.files[0];
+  if (!txt && !file) { box("Warning", "Write some text or add a photo first.", true); return; }
+  b.disabled = true;
+  b.textContent = "sending...";
+  try {
+    if (txt) {
+      var r = await fetch(URL_NTFY, { method: "POST", body: txt });
+      if (!r.ok) throw new Error(r.status);
+    }
+    if (file) {
+      var blob = await shrink(file, 800);
+      var r2 = await fetch(URL_NTFY + "?filename=foto.jpg", { method: "PUT", body: blob });
+      if (!r2.ok) throw new Error(r2.status);
+    }
+    box("Message", "Sent. Look at the screen.", false);
+    t.value = ""; cnt.textContent = "0/30";
+    p.value = ""; pv.style.display = "none"; pinfo.style.display = "none"; pl.textContent = "+ add photo";
+  } catch (err) {
+    box("Error", "Something went wrong. Try again.", true);
+  }
+  b.textContent = "CLICK to send!";
+  setTimeout(function () { b.disabled = false; }, 1500);
+});
+</script>
+<script>
+(function () {
+  var sc = document.createElement("script");
+  sc.src = "https://unpkg.com/hydra-synth@1.4.0";
+  sc.onload = function () {
+    try {
+      var cv = document.getElementById("hy");
+      cv.width = innerWidth; cv.height = innerHeight;
+      var h = new Hydra({ canvas: cv, detectAudio: false, makeGlobal: true });
+      var m = function () {
+        return noise(1.6, 0.06)
+          .modulate(osc(4, 0.03, 0).rotate(0.6), 0.35)
+          .modulateScale(osc(2, 0.02), 0.2)
+          .thresh(0.38, 0.001)
+          .pixelate(innerWidth / 26, innerHeight / 26)
+      }
+      var draw = function () { solid(1, 1, 1).diff(m().color(1, 1, 0.067)).out() }
+      draw()
+      addEventListener("resize", function () { h.setResolution(innerWidth, innerHeight); draw() })
+      cv.style.display = "block";
+      document.getElementById("bg").style.display = "none";
+    } catch (e) {}
+  };
+  document.head.appendChild(sc);
+})();
+</script>
+</body>
+</html>
