@@ -1,89 +1,45 @@
 <!DOCTYPE html>
-<html lang="sl">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pošlji besedo</title>
+<title>show us your words &amp; pics</title>
 <style>
-  * { box-sizing: border-box; }
-  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
-         background: #000; color: #fff; font-family: Helvetica, Arial, sans-serif; padding: 24px; }
-  form { width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 14px; }
-  h1 { font-size: 28px; margin: 0 0 6px; }
-  input[type=text] { font-size: 22px; padding: 14px; border: 2px solid #fff; background: #000; color: #fff; border-radius: 0; }
-  label.foto { font-size: 18px; padding: 14px; border: 2px dashed #fff; text-align: center; cursor: pointer; }
-  input[type=file] { display: none; }
-  img#pv { max-width: 100%; max-height: 200px; object-fit: contain; display: none; }
-  button { font-size: 20px; padding: 14px; border: 0; background: #fff; color: #000; font-weight: bold; }
-  button:disabled { opacity: .4; }
-  #msg { min-height: 1.4em; font-size: 16px; opacity: .8; }
-</style>
-</head>
-<body>
-<form id="f">
-  <h1>Pošlji na zaslon</h1>
-  <input type="text" id="t" maxlength="80" placeholder="beseda..." autocomplete="off">
-  <label class="foto" for="p" id="pl">Dodaj fotko</label>
-  <input type="file" id="p" accept="image/*">
-  <img id="pv" alt="">
-  <button id="b">Pošlji</button>
-  <div id="msg"></div>
-</form>
-<script>
-const TOPIC = "hydra-publika-e6e5bd54";
-const URL_NTFY = "https://ntfy.sh/" + TOPIC;
-const f = document.getElementById("f"), t = document.getElementById("t"),
-      p = document.getElementById("p"), pl = document.getElementById("pl"),
-      pv = document.getElementById("pv"), b = document.getElementById("b"),
-      msg = document.getElementById("msg");
-
-p.addEventListener("change", () => {
-  const file = p.files[0];
-  if (!file) { pv.style.display = "none"; pl.textContent = "Dodaj fotko"; return; }
-  pv.src = URL.createObjectURL(file);
-  pv.style.display = "block";
-  pl.textContent = "Zamenjaj fotko";
-});
-
-function shrink(file, max) {
-  return new Promise((res, rej) => {
-    const im = new Image();
-    im.onload = () => {
-      const k = Math.min(1, max / Math.max(im.width, im.height));
-      const c = document.createElement("canvas");
-      c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
-      c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
-      c.toBlob(bl => bl ? res(bl) : rej(), "image/jpeg", 0.8);
-    };
-    im.onerror = rej;
-    im.src = URL.createObjectURL(file);
-  });
-}
-
-f.addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const txt = t.value.trim();
-  const file = p.files[0];
-  if (!txt && !file) return;
-  b.disabled = true;
-  msg.textContent = "Pošiljam...";
-  try {
-    if (txt) {
-      const r = await fetch(URL_NTFY, { method: "POST", body: txt });
-      if (!r.ok) throw new Error(r.status);
-    }
-    if (file) {
-      const blob = await shrink(file, 800);
-      const r = await fetch(URL_NTFY + "?filename=foto.jpg", { method: "PUT", body: blob });
-      if (!r.ok) throw new Error(r.status);
-    }
-    msg.textContent = "Poslano";
-    t.value = ""; p.value = ""; pv.style.display = "none"; pl.textContent = "Dodaj fotko";
-  } catch (err) {
-    msg.textContent = "Ni šlo, poskusi znova.";
+  html, body { min-height: 100%; margin: 0; }
+  body {
+    display: flex; align-items: center; justify-content: center; min-height: 100vh;
+    background: #fff; color: #0000ee; overflow-x: hidden;
+    font-family: "Times New Roman", Times, serif;
   }
-  setTimeout(() => { b.disabled = false; }, 1500);
-});
-</script>
-</body>
-</html>
+  #bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+  #bg div { position: absolute; background: #0000ee; }
+  #bg div.h { background: #fff; }
+  .wrap {
+    position: relative; z-index: 1;
+    width: calc(100% - 32px); max-width: 420px; padding: 28px 0;
+    hyphens: none; word-break: normal; overflow-wrap: normal;
+  }
+  .hl { background: #fff; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  .inv { background: #0000ee; color: #fff; }
+  h1 { margin: 0 0 22px; font-weight: normal; line-height: .9; }
+  h1 .a { font-family: "Times New Roman", Times, serif; font-size: 66px; background: #33ff66; color: #0000ee; padding: 0 10px; display: inline-block; white-space: nowrap; box-shadow: 7px 7px 0 #0000ee; }
+  h1 .b { font-style: italic; font-size: 40px; background: #fff; color: #0000ee; border: 3px solid #0000ee; padding: 0 10px; display: inline-block; margin: 6px 0 6px 18px; transform: rotate(-7deg); }
+  h1 .c { font-family: "Times New Roman", Times, serif; font-size: 66px; background: #33ff66; color: #0000ee; padding: 0 10px; display: inline-block; white-space: nowrap; margin-left: 24px; box-shadow: 7px 7px 0 #0000ee; }
+  .uvod { font-size: 21px; line-height: 1.45; margin: 0 0 26px; color: #000; max-width: 88%; }
+  .uvod i { color: #0000ee; }
+  .lab { display: flex; justify-content: space-between; align-items: flex-end; }
+  .lab label, .lab span { font-family: "Times New Roman", Times, serif; font-size: 28px; padding: 0 8px; }
+  input[type=text] {
+    width: 100%; box-sizing: border-box; font-family: inherit; font-size: 24px; font-style: italic;
+    border: 4px solid #0000ee; border-radius: 0; padding: 10px; color: #000; background: #fff; outline: none;
+  }
+  .ali { font-style: italic; font-size: 46px; margin: 14px 0 10px 30%; display: inline-block; background: #fff; padding: 0 10px; transform: rotate(4deg); }
+  input[type=file] { display: none; }
+  .foto {
+    display: inline-block; cursor: pointer; border: 4px solid #0000ee;
+    font-family: "Times New Roman", Times, serif; font-size: 30px;
+    background: #fff; color: #0000ee; padding: 0 14px;
+  }
+  #pv { display: none; max-width: 70%; max-height: 160px; margin-top: 12px; border: 4px solid #fff; }
+  .poslji {
+    display: inline-block; margin: 30px 0 0; padding: 4px 12px; border: 0; background:
